@@ -64,6 +64,15 @@ jobs:
             comparativo=charts/cierre_comparativo.png \
             ytd=charts/cierre_ytd.png
 
+      # Le pasa los números a la app Ventas de Herramientas (ventas.luccianos.com.ar). Va DESPUÉS del mail
+      # y no corta el job si la app no responde: mañana vuelve a mandar todo.
+      - name: Mandar las ventas a la app de Herramientas
+        if: always()
+        continue-on-error: true
+        env:
+          VENTAS_SECRET: ${{ secrets.VENTAS_SECRET }}
+        run: python enviar_app.py
+
       # data/cierres.json es el snapshot Y el candado. Si esto no se commitea, el
       # mes se pierde cuando el dia 2 reinicie el acumulado. Por eso va si o si
       # cuando se mando.

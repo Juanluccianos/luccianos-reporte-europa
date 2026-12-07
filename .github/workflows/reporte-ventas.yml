@@ -61,6 +61,15 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python send_mail.py "${{ steps.gen.outputs.subject }}" preview.html
 
+      # Le pasa los números a la app Ventas de Herramientas (ventas.luccianos.com.ar). Va DESPUÉS del mail
+      # y no corta el job si la app no responde: mañana vuelve a mandar todo.
+      - name: Mandar las ventas a la app de Herramientas
+        if: always()
+        continue-on-error: true
+        env:
+          VENTAS_SECRET: ${{ secrets.VENTAS_SECRET }}
+        run: python enviar_app.py
+
       # Corre SIEMPRE: el historial se escribe aunque no se mande el mail y no lo
       # quiero perder. Si no hubo cambios, git lo detecta y no commitea nada.
       - name: Commitear resultados

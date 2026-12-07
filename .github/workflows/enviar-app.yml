@@ -1,0 +1,30 @@
+name: Mandar ventas a la app (sin mail)
+
+# Botón manual: le manda a la app Ventas de Herramientas todo lo que tiene el repo (historial, año anterior y
+# meses), SIN mandar ningún mail. Sirve para la primera carga o si un día la app no respondió.
+# Todos los días lo hace solo el reporte diario, después del mail.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install openpyxl
+
+      - name: Mandar las ventas a la app de Herramientas
+        env:
+          VENTAS_SECRET: ${{ secrets.VENTAS_SECRET }}
+        run: python enviar_app.py
