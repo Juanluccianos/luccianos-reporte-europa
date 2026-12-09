@@ -32,9 +32,9 @@ VENUE_MAP = {b: b for b in [
 BRANCH_ORDER = ["Barcelona 1", "Barcelona 2", "Madrid", "Roma",
                 "Málaga 1", "Málaga 3", "Valencia", "Alicante", "Granada"]
 
-# Sucursales "PROPIAS" y "FRANQUICIAS" (clasificacion 2026)
-PROPIAS = ["Barcelona 1", "Barcelona 2", "Madrid", "Roma"]
-FRANQUICIAS = ["Málaga 1", "Málaga 3", "Valencia", "Alicante", "Granada"]
+# Sucursales "PROPIAS" y "FRANQUICIAS" (clasificacion desde 2026-12-09: solo Alicante y Granada son franquicias)
+PROPIAS = ["Barcelona 1", "Barcelona 2", "Madrid", "Roma", "Málaga 1", "Málaga 3", "Valencia"]
+FRANQUICIAS = ["Alicante", "Granada"]
 
 # Locales SIN historico 2025 (abrieron en 2026): no tienen contra que compararse.
 # Se muestran con "—" y "s/ comp." y quedan FUERA del calculo de la variacion %
