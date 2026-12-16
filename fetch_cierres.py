@@ -116,20 +116,45 @@ def parse_pdf(data):
 
 def consolidar(cierres, dia_objetivo):
     """Suma los PDF del dia objetivo por local, deduplicando por (pdv, dia)."""
-    vistos = set()
     neto = defaultdict(float)
     tickets = defaultdict(int)
     usados = 0
+    # Candado: un terminal, un dia, una vez. Si de la misma caja llegan DOS PDF del mismo dia
+    # (paso el 15/12/2026 con Barcelona 2 PDV 802: primero uno vacio y un minuto despues el
+    # bueno con 321,30), se queda con el que tiene ventas, no con el primero que llego.
+    # Un cierre manual con "pisar": true le gana siempre al PDF.
+    elegido = {}
     for c in cierres:
         if c["dia"] != dia_objetivo:
             continue
-        clave = (c["pdv"], c["dia"])          # candado: un terminal, un dia, una vez
-        if clave in vistos:
+        clave = (c["pdv"], c["dia"])
+        prev = elegido.get(clave)
+        if prev is None:
+            elegido[clave] = c
+        elif prev.get("pisar"):
             continue
-        vistos.add(clave)
+        elif c.get("pisar") or (c["tickets"], c["bruto"]) > (prev["tickets"], prev["bruto"]):
+            print(f"[AVISO] {c['local']} PDV {c['pdv']}: llegaron dos cierres del {c['dia']:%d/%m}; "
+                  f"se usa el de {c['bruto']:,.2f} bruto en lugar del de {prev['bruto']:,.2f}.")
+            elegido[clave] = c
+    for c in elegido.values():
         neto[c["local"]] += c["bruto"] / (1 + IVA)
         tickets[c["local"]] += c["tickets"]
         usados += 1
+        # Detalle de cada PDF usado: si un local sale raro, en el log de Actions se ve que llego
+        print(f"[PDF] {c['local']:<12} PDV {c['pdv']:<5} abre {c['dia']:%d/%m}"
+              + (f" cierre {c['cierre']:%d/%m}" if c.get("cierre") else "")
+              + f" | bruto {c['bruto']:>10,.2f} | {c['tickets']} tickets")
+
+    # Un local que NO esta de descanso y cuyos PDF suman 0 es un faltante disfrazado: llego el
+    # cierre de una caja vacia (ej. un PDV secundario de Barcelona 2) pero no el de la caja que
+    # vendio. El 15/12/2026 Barcelona 2 salio en 0 EUR asi. Se trata igual que si no hubiera PDF.
+    en_cero = sorted(l for l in list(neto.keys())
+                     if round(neto[l], 2) == 0 and tickets[l] == 0 and not motivo_cierre(l, dia_objetivo))
+    for l in en_cero:
+        print(f"[PISTA] {l}: llegaron cierres del {dia_objetivo:%d/%m} pero suman 0 EUR y 0 tickets. "
+              f"Falta el PDF de la caja que vendio.")
+        del neto[l], tickets[l]
 
     # Locales con DESCANSO FIJO ese dia (ej. Granada los lunes): si no mandaron
     # cierre, no es un faltante. Se registran en 0 para que el dia quede completo
