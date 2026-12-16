@@ -94,6 +94,14 @@ jobs:
             done
           fi
 
+      # Despues de guardar el rescate, la app Ventas de Herramientas recibe los dias corregidos
+      # (antes habia que apretar a mano "Mandar ventas a la app (sin mail)").
+      - name: Mandar las ventas a la app de Herramientas
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          VENTAS_SECRET: ${{ secrets.VENTAS_SECRET }}
+        run: python enviar_app.py
+
       - name: Aviso dry-run
         if: github.event.inputs.dry_run == 'true'
         run: echo "[DRY-RUN] Se levantaron los dias y se recalculo el acumulado, pero NO se commiteo nada. Revisar los totales de arriba y volver a correr con dry_run=false."
