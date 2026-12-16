@@ -133,7 +133,10 @@ def render(fecha, rows, totals, propias, franquicias, tickets, base_dir=None):
                    f'{plata(r["diff"], signo=True)}</div>')
         else:
             sub25, var = f'<div class="mut sm">sin {ant}</div>', '<span class="chip flat">nuevo</span>'
-        return (f'<tr><td class="c-name"><div class="nm">{b}</div><div class="mut sm">{linea}</div></td>'
+        # En el celular no entra la columna "Ayer": la venta del dia va debajo del nombre (dic 2026)
+        movil = (f'Ayer <b class="ay">{ayer}</b>' + (f' · {num(t)} tk' if t and not r.get("cerrado") else '')) if not r.get("cerrado") else ayer
+        return (f'<tr><td class="c-name"><div class="nm">{b}</div><div class="mut sm d-only">{linea}</div>'
+                f'<div class="mut sm m-only">{movil}</div></td>'
                 f'<td class="c-num">{ayer}</td><td class="c-acum"><div class="b">{plata(r["a26"])}</div>{sub25}</td>'
                 f'<td class="c-var">{var}</td></tr>')
 
@@ -141,7 +144,8 @@ def render(fecha, rows, totals, propias, franquicias, tickets, base_dir=None):
         st = sum(tickets.get(b, 0) for b in locs)
         ast = "*" if s.get("hay_nuevo") else ""
         return (f'<tr><td class="c-name sub subl"><div class="nm">{nombre}</div>'
-                f'<div class="mut sm">{f"prom. {plata(s["dia"] / st, 2)}" if st else ""}</div></td>'
+                f'<div class="mut sm d-only">{f"prom. {plata(s["dia"] / st, 2)}" if st else ""}</div>'
+                f'<div class="mut sm m-only">Ayer <b class="ay">{plata(s["dia"])}</b></div></td>'
                 f'<td class="c-num sub">{plata(s["dia"])}</td>'
                 f'<td class="c-acum sub"><div class="b">{plata(s["a26"])}</div><div class="mut sm">vs {plata(s["ca25"])}{ast}</div></td>'
                 f'<td class="c-var sub subr">{chip(s["pct"])}<div class="sm b {"pos-t" if s["diff"] >= 0 else "neg-t"}">'
@@ -160,7 +164,7 @@ def render(fecha, rows, totals, propias, franquicias, tickets, base_dir=None):
    {filas}
   </table>
   <table class="tot" role="presentation"><tr>
-   <td class="tt"><div>Total general</div><div class="ts">{f"prom. {plata(dtot / tkt, 2)}" if tkt else ""}</div></td>
+   <td class="tt"><div>Total general</div><div class="ts d-only">{f"prom. {plata(dtot / tkt, 2)}" if tkt else ""}</div><div class="ts m-only">Ayer <b class="ayt">{plata(dtot)}</b></div></td>
    <td class="tt r c-num">{plata(dtot)}</td>
    <td class="tt r"><div>{plata(tot)}</div><div class="ts">vs {plata(c25)}{ast}</div></td>
    <td class="tt r tv">{chip(var_m, "inv")}<div class="ts {"pos-tot" if c26 >= c25 else "neg-tot"}">{plata(c26 - c25, signo=True)}</div></td>

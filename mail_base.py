@@ -537,6 +537,9 @@ CSS_BASE = r'''
 .neg-tot{color:#fca5a5;font-weight:700}
 .pos-tot{color:#86efac;font-weight:700}
 .nota{font-size:12px;color:#6b665e;line-height:1.55;margin-top:10px}
+.m-only{display:none;max-height:0;overflow:hidden;mso-hide:all}
+.ay{color:#1a1a1a;font-weight:700}
+.ayt{color:#ffffff;font-weight:700}
 .foot{text-align:center;font-size:12px;color:#a8a39a;background:#1a1a1a;padding:14px 16px}
 '''.replace("FUENTE", FUENTE)
 
@@ -554,6 +557,8 @@ CSS_MOBILE = r'''
 .bot{border-top:1px solid #3a3733}
 .c-num{display:none}
 .m-hide{display:none}
+.d-only{display:none}
+.m-only{display:block;max-height:none;overflow:visible}
 .dn{width:104px;font-size:13px}
 .hn{width:96px}
 .c-acum{width:100px}
@@ -586,6 +591,7 @@ CSS_DARK = r'''
 .cval{color:#e6e9ee}
 .clab.b{color:#e6e9ee}
 .mut{color:#8b93a1}
+.ay{color:#e6e9ee}
 .lbl{color:#8b93a1}
 .lbl0{color:#8b93a1}
 .msub{color:#8b93a1}
