@@ -1,15 +1,15 @@
 {
   "month": "2026-12",
-  "last_date": "2026-12-16",
+  "last_date": "2026-12-17",
   "acumulado": {
-    "Barcelona 1": 42702.44,
-    "Barcelona 2": 10884.02,
-    "Madrid": 16476.59,
-    "Roma": 31302.03,
-    "Málaga 1": 27566.43,
-    "Málaga 3": 7098.28,
-    "Valencia": 43728.98,
-    "Alicante": 19620.87,
-    "Granada": 2911.73
+    "Barcelona 1": 43275.49,
+    "Barcelona 2": 10999.29,
+    "Madrid": 16901.14,
+    "Roma": 33173.03,
+    "Málaga 1": 28621.34,
+    "Málaga 3": 7377.64,
+    "Valencia": 44857.23,
+    "Alicante": 20068.19,
+    "Granada": 3017.91
   }
 }
