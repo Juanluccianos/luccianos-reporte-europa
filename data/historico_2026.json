@@ -13336,5 +13336,43 @@
       "venta": 106.18,
       "tickets": 15
     }
+  },
+  "2026-12-18": {
+    "Barcelona 1": {
+      "venta": 2708.09,
+      "tickets": 325
+    },
+    "Barcelona 2": {
+      "venta": 611.41,
+      "tickets": 78
+    },
+    "Madrid": {
+      "venta": 891.45,
+      "tickets": 102
+    },
+    "Roma": {
+      "venta": 2151.44,
+      "tickets": 215
+    },
+    "Málaga 1": {
+      "venta": 1660.91,
+      "tickets": 226
+    },
+    "Málaga 3": {
+      "venta": 401.77,
+      "tickets": 56
+    },
+    "Valencia": {
+      "venta": 2338.23,
+      "tickets": 333
+    },
+    "Alicante": {
+      "venta": 721.18,
+      "tickets": 81
+    },
+    "Granada": {
+      "venta": 222.36,
+      "tickets": 28
+    }
   }
 }
